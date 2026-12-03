@@ -1,0 +1,27 @@
+name: BRAINIAC Crypto Address Screen
+description: Exact-match OFAC SDN crypto address screen via BRAINIAC API.
+author: BRAINIAC team
+branding:
+  icon: shield
+  color: blue
+inputs:
+  api-key:
+    description: Optional BRAINIAC API key (Free/Pro). Leave empty for x402 pay-as-you-go.
+    required: false
+  api-base:
+    description: BRAINIAC API origin.
+    required: false
+    default: https://www.brainiac.software
+  address:
+    description: Crypto address to screen (EVM or non-EVM string as published on SDN).
+    required: false
+  chain-hint:
+    description: Optional chain hint for the address.
+    required: false
+  fail-on-match:
+    description: If true, fail the job when the address matches OFAC SDN.
+    required: false
+    default: "true"
+runs:
+  using: node20
+  main: dist/index.js
